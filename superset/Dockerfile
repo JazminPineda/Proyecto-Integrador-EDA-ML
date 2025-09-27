@@ -1,0 +1,13 @@
+FROM apache/superset:latest-dev
+
+ENV SUPERSET_SECRET_KEY=supersecretkey
+ENV DATABASE_HOST=mysql
+ENV DATABASE_DB=superset
+ENV DATABASE_USER=root
+ENV DATABASE_PASSWORD=1234
+ENV SUPERSET_FEATURE_EMBEDDED_SUPERSET=true
+ENV TALISMAN_ENABLED=false
+
+COPY ./config/config.py /app/superset/config.py
+
+EXPOSE 8088
